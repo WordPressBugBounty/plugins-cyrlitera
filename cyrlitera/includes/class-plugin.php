@@ -55,6 +55,7 @@ class WCTR_Plugin extends Wbcr_Factory480_Plugin {
 		} );
 
 		add_filter( 'themeisle_sdk_products', [ __CLASS__, 'register_sdk' ] );
+		add_filter( 'cyrlitera_ai_connect_metadata', [ __CLASS__, 'ai_connect_metadata' ] );
 	}
 
 	/**
@@ -68,6 +69,28 @@ class WCTR_Plugin extends Wbcr_Factory480_Plugin {
 		$products[] = WCTR_BASEFILE;
 
 		return $products;
+	}
+
+	/**
+	 * Opt in to the SDK module that offers the AI agent connector.
+	 *
+	 * @return array
+	 */
+	public static function ai_connect_metadata() {
+		return [
+			'name'         => 'Cyrlitera',
+			'notice_cases' => [
+				__( 'preview the Latin slugs of your Cyrillic permalinks', 'cyrlitera' ),
+				__( 'transliterate the slugs of your old posts', 'cyrlitera' ),
+				__( 'convert your category and tag slugs to Latin', 'cyrlitera' ),
+			],
+			'prompts'      => [
+				__( 'Dry-run Cyrlitera on my posts and pages and show me every slug that would change.', 'cyrlitera' ),
+				__( 'Transliterate my category and tag slugs to Latin.', 'cyrlitera' ),
+				__( 'Transliterate the slugs of all my posts, in batches, skipping any that would collide.', 'cyrlitera' ),
+			],
+			'ability_prefix'    => 'slugs',
+		];
 	}
 	/**
 	 * Статический метод для быстрого доступа к интерфейсу плагина.
@@ -115,6 +138,9 @@ class WCTR_Plugin extends Wbcr_Factory480_Plugin {
 	private function global_scripts() {
 		require_once( WCTR_PLUGIN_DIR . '/includes/classes/class-configurate-cyrlitera.php' );
 		new WCTR_ConfigurateCyrlitera( self::$app );
+
+		require_once( WCTR_PLUGIN_DIR . '/includes/classes/class-abilities.php' );
+		new WCTR_Abilities();
 	}
 }
 

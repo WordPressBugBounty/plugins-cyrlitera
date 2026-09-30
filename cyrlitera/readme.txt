@@ -2,9 +2,9 @@
 Tags: transliteration, cyrillic, slugs, georgian, multilingual
 Contributors: themeisle
 Requires at least: 5.6
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.6
+Stable tag: 1.3.7
 License: GPLv2
 
 Convert Cyrillic and Georgian URLs and file names to Latin. Works for all post types, pages, and terms. Custom characters, URL redirects & more.
@@ -106,6 +106,12 @@ Yes. Any post type that supports slugs (such as products, portfolio items, or cu
 
 == Changelog ==
 
+#####   Version 1.3.7 (2026-09-30)
+
+ - Updated dependencies
+ - Added AI agent support: let AI assistants transliterate your slugs and change your Cyrlitera settings.
+
+
 #####   Version 1.3.6 (2026-07-29)
 
 - Updated dependencies
@@ -158,9 +164,7 @@ Cyrlitera plugin has been acquired by Themeisle 🎉
 We’re happy to announce that Themeisle is now the new owner of Cyrlitera. This acquisition will help ensure the plugin’s continued development, better support, and exciting new updates in the future.
 
 Your existing setup will continue to work as usual — no action is required on your part.
-
-
-
+ 
 = 1.2.0 (05.12.2024) =
 * Added: Compatibility with Wordpress 6.7
 

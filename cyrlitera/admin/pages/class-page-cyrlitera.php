@@ -78,8 +78,38 @@ class WCTR_CyrliteraPage extends WBCR\Factory_Templates_134\Pages\PageBase {
 	}
 
 
+	/**
+	 * {@inheritDoc}
+	 *
+	 * Runs only when this page is the requested one.
+	 */
+	public function assets( $scripts, $styles ) {
+		parent::assets( $scripts, $styles );
+
+		if ( ! defined( 'LOADING_CYRLITERA_AS_ADDON' ) ) {
+			do_action( 'themeisle_internal_page', 'cyrlitera', $this->id );
+		}
+	}
+
 	public function getPageTitle() {
 		return defined( 'LOADING_CYRLITERA_AS_ADDON' ) ? __( 'Transliteration', 'cyrlitera' ) : __( 'General', 'cyrlitera' );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * The template hides every admin notice on this screen (#WBCR .notice), so
+	 * the Themeisle SDK notices (AI Connect, sale) get a slot of their own right
+	 * under the page header; the SDK moves them into #tsdk_banner when it exists.
+	 */
+	public function printAllNotices() {
+		if ( ! defined( 'LOADING_CYRLITERA_AS_ADDON' ) ) {
+			?>
+			<style>#WBCR #tsdk_banner .notice { display: block !important; margin: 0 0 20px !important; }</style>
+			<div id="tsdk_banner"></div>
+			<?php
+		}
+		parent::printAllNotices();
 	}
 
 	/**

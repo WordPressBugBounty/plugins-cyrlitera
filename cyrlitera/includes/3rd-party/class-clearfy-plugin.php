@@ -89,5 +89,8 @@ class WCTR_Plugin {
 	private function global_scripts() {
 		require_once( WCTR_PLUGIN_DIR . '/includes/classes/class-configurate-cyrlitera.php' );
 		new WCTR_ConfigurateCyrlitera( self::$app );
+
+		require_once( WCTR_PLUGIN_DIR . '/includes/classes/class-abilities.php' );
+		new WCTR_Abilities();
 	}
 }
