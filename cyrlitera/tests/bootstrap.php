@@ -9,6 +9,47 @@ define( 'ABSPATH', dirname( __DIR__ ) . '/' );
 
 $GLOBALS['wctr_test_locale']              = 'en_US';
 $GLOBALS['wctr_test_custom_symbols_pack'] = '';
+$GLOBALS['wctr_test_is_admin']            = false;
+$GLOBALS['wctr_test_peak_memory']         = 0;
+
+/**
+ * Return the admin context configured by the current test.
+ *
+ * Also records the memory in use, since WCTR_Helper::sanitizeTitle() calls this while its backtrace is held.
+ *
+ * @return bool
+ */
+function is_admin(): bool {
+	$GLOBALS['wctr_test_peak_memory'] = max( $GLOBALS['wctr_test_peak_memory'], memory_get_usage() );
+
+	return $GLOBALS['wctr_test_is_admin'];
+}
+
+/**
+ * Sanitize a title from a wp_insert_term() frame, as core does when inserting a term.
+ *
+ * @param string $term Term name.
+ * @return string
+ */
+function wp_insert_term( string $term ): string {
+	return WCTR_Helper::sanitizeTitle( $term );
+}
+
+/**
+ * Stand-in for core's WP class; only its query_posts() frame matters to WCTR_Helper::sanitizeTitle().
+ */
+class WP {
+
+	/**
+	 * Sanitize a title from a WP::query_posts() frame, as the main query does.
+	 *
+	 * @param string $title Queried title.
+	 * @return string
+	 */
+	public function query_posts( string $title ): string {
+		return WCTR_Helper::sanitizeTitle( $title );
+	}
+}
 
 /**
  * Return the locale configured by the current test.

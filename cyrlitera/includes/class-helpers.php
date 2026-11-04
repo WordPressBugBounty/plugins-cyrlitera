@@ -47,7 +47,7 @@ class WCTR_Helper {
 		$origin_title = $title;
 
 		$is_term   = false;
-		$backtrace = debug_backtrace();
+		$backtrace = debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS );
 		foreach ( $backtrace as $backtrace_entry ) {
 			if ( $backtrace_entry['function'] == 'wp_insert_term' ) {
 				$is_term = true;

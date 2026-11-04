@@ -56,6 +56,7 @@ class WCTR_Plugin extends Wbcr_Factory480_Plugin {
 
 		add_filter( 'themeisle_sdk_products', [ __CLASS__, 'register_sdk' ] );
 		add_filter( 'cyrlitera_ai_connect_metadata', [ __CLASS__, 'ai_connect_metadata' ] );
+		add_filter( 'themeisle_sdk_blackfriday_data', [ $this, 'add_black_friday_data' ] );
 	}
 
 	/**
@@ -133,6 +134,26 @@ class WCTR_Plugin extends Wbcr_Factory480_Plugin {
 		require_once( WCTR_PLUGIN_DIR . '/admin/boot.php' );
 
 		$this->init_activation();
+		add_action( 'admin_enqueue_scripts', [ $this, 'mark_internal_page_and_enqueue_tsdk_banner' ] );
+	}
+
+	/**
+	 * Mark internal plugin pages for the Themeisle SDK and enqueue tsdk banner reposition script.
+	 *
+	 * @param string $hook The current admin page hook suffix.
+	 */
+	public function mark_internal_page_and_enqueue_tsdk_banner( $hook ) {
+		$is_internal = ( strpos( $hook, 'transliteration' ) !== false || strpos( $hook, 'wbcr_cyrlitera' ) !== false );
+		if ( $is_internal ) {
+			do_action( 'themeisle_internal_page', WCTR_PRODUCT_SLUG, 'settings' );
+			wp_enqueue_script(
+				'wctr-tsdk-banner',
+				WCTR_PLUGIN_URL . '/admin/assets/js/tsdk-banner.js',
+				[],
+				WCTR_PLUGIN_VERSION,
+				true
+			);
+		}
 	}
 
 	private function global_scripts() {
@@ -142,5 +163,34 @@ class WCTR_Plugin extends Wbcr_Factory480_Plugin {
 		require_once( WCTR_PLUGIN_DIR . '/includes/classes/class-abilities.php' );
 		new WCTR_Abilities();
 	}
-}
 
+	/**
+	 * Filters Themeisle SDK Black Friday / promotional notice data for this product.
+	 *
+	 * @param array<string, array<string, mixed>> $configs Configurations keyed by product slug.
+	 *
+	 * @return array<string, array<string, mixed>> Modified configs with Cyrlitera-specific notice data under
+	 */
+	public function add_black_friday_data( $configs ) {
+		$config = $configs['default'];
+
+		if ( defined( 'NEVE_VERSION' ) ) {
+			return $configs;
+		}
+
+		// translators: 1. Number of free licenses, 2. The price of the product.
+		$config['message'] = sprintf( __( 'You\'re using Cyrlitera, and the team behind it is celebrating Black Friday by giving away %1$s licences of Neve Pro. A premium WordPress theme worth %2$s, packed with starter sites, a header builder, and WooCommerce layouts. Claim yours before they run out.', 'cyrlitera' ), 100, '$69' );
+		$config['cta_label'] = __( 'Get Neve Pro free', 'cyrlitera' );
+		$config['plugin_meta_message'] = __( 'Black Friday Sale - Get Neve Pro free', 'cyrlitera' );
+		$config['sale_url'] = add_query_arg(
+			array(
+				'utm_term' => 'free',
+			),
+			tsdk_translate_link( tsdk_utmify( 'https://themeisle.link/neve-claim-bf', 'bfcm', 'cyrlitera' ) )
+		);
+
+		$configs[ WCTR_PRODUCT_SLUG ] = $config;
+
+		return $configs;
+	}
+}

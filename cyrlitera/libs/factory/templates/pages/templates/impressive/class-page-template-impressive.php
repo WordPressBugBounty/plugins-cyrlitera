@@ -762,6 +762,7 @@ if ( ! class_exists( 'WBCR\Factory_Templates_134\Impressive' ) ) {
 								<?php //$this->showPageSubMenu()
 								?>
                                 <div class="wbcr-factory-content" style="min-height:<?php echo $min_height ?>px">
+                                    <div id="tsdk_banner" class="wctr-cyrlitera-banner"></div>
                                     <form method="post" class="form-horizontal">
 										<?php $this->showHeader(); ?>
 										<?php $this->printAllNotices(); ?>
@@ -810,6 +811,7 @@ if ( ! class_exists( 'WBCR\Factory_Templates_134\Impressive' ) ) {
 								<?php //$this->showPageSubMenu()
 								?>
                                 <div class="wbcr-factory-content" style="min-height:<?php echo $min_height ?>px">
+                                    <div id="tsdk_banner" class="wctr-cyrlitera-banner"></div>
 									<?php $this->printAllNotices(); ?>
 									<?php if ( empty( $content ) ): ?>
 										<?php $this->showPageContent() ?>

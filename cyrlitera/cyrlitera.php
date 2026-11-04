@@ -4,7 +4,7 @@
  * Plugin URI: https://wordpress.org/plugins/cyrlitera/
  * Description: The plugin converts Cyrillic, Georgian links, filenames into Latin. It is necessary for correct work of WordPress plugins and improve links readability.
  * Author: Themeisle
- * Version: 1.3.7
+ * Version: 1.3.8
  * Text Domain: cyrlitera
  * Domain Path: /languages/
  * Author URI: https://themeisle.com
@@ -99,6 +99,7 @@ define( 'WCTR_PLUGIN_DIR', dirname( __FILE__ ) );
 define( 'WCTR_BASEFILE', __FILE__);
 define( 'WCTR_PLUGIN_BASE', plugin_basename( __FILE__ ) );
 define( 'WCTR_PLUGIN_URL', plugins_url( '', __FILE__ ) );
+define( 'WCTR_PRODUCT_SLUG', basename( dirname( __FILE__ ) ) );
 
 
 

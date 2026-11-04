@@ -1,3 +1,8 @@
+#####   Version 1.3.8 (2026-11-04)
+
+- Fixed frontend timeouts when converting titles to URL slugs
+- Updated dependencies
+
 #####   Version 1.3.7 (2026-09-30)
 
  - Updated dependencies
