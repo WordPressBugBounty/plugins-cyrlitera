@@ -11,6 +11,8 @@ $GLOBALS['wctr_test_locale']              = 'en_US';
 $GLOBALS['wctr_test_custom_symbols_pack'] = '';
 $GLOBALS['wctr_test_is_admin']            = false;
 $GLOBALS['wctr_test_peak_memory']         = 0;
+$GLOBALS['wctr_test_can_manage']          = false;
+$GLOBALS['wctr_test_permission_checks']   = 0;
 
 /**
  * Return the admin context configured by the current test.
@@ -77,6 +79,17 @@ function apply_filters( $hook_name, $value, ...$args ) {
  * Minimal plugin option provider used by WCTR_Helper.
  */
 class WCTR_Test_Plugin_App {
+
+	/**
+	 * Return whether the current test user can manage the plugin.
+	 *
+	 * @return bool
+	 */
+	public function current_user_can(): bool {
+		++$GLOBALS['wctr_test_permission_checks'];
+
+		return $GLOBALS['wctr_test_can_manage'];
+	}
 
 	/**
 	 * Return a test option.

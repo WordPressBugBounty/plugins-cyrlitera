@@ -96,6 +96,18 @@ class WCTR_CyrliteraPage extends WBCR\Factory_Templates_134\Pages\PageBase {
 	}
 
 	/**
+	 * Check access before the inherited page action is dispatched.
+	 *
+	 * @param string $action Requested page action.
+	 * @return bool
+	 */
+	protected function OnActionExecuting( $action ) {
+		unset( $action );
+
+		return WCTR_Plugin::app()->current_user_can();
+	}
+
+	/**
 	 * {@inheritDoc}
 	 *
 	 * The template hides every admin notice on this screen (#WBCR .notice), so

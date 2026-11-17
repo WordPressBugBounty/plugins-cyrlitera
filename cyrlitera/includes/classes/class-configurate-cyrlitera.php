@@ -257,8 +257,7 @@ class WCTR_ConfigurateCyrlitera extends WBCR\Factory_Templates_134\Configurate {
 				$new_url     = WCTR_Helper::transliterate( $current_url, true );
 				$new_url     = strtolower( $new_url );
 
-				// WCTR_Helper::transliterate() is decoded the url,
-				// So need to decode the current url for comparison.
+				// WCTR_Helper::transliterate() decodes the URL, so decode the current URL for comparison.
 				if ( urldecode( $current_url ) != $new_url ) {
 					wp_safe_redirect( $new_url, 301 );
 					exit;
