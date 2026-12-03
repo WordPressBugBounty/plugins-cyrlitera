@@ -1,3 +1,8 @@
+#####   Version 1.3.10 (2026-12-02)
+
+- Added a Help panel to make it easier to contact support and find answers
+- Updated dependencies
+
 #####   Version 1.3.9 (2026-11-16)
 
 - Enhanced security

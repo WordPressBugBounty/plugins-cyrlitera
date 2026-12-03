@@ -56,6 +56,7 @@ class WCTR_Plugin extends Wbcr_Factory480_Plugin {
 
 		add_filter( 'themeisle_sdk_products', [ __CLASS__, 'register_sdk' ] );
 		add_filter( 'cyrlitera_ai_connect_metadata', [ __CLASS__, 'ai_connect_metadata' ] );
+		add_filter( 'cyrlitera_support_hub_metadata', [ __CLASS__, 'support_hub_metadata' ] );
 		add_filter( 'themeisle_sdk_blackfriday_data', [ $this, 'add_black_friday_data' ] );
 	}
 
@@ -91,6 +92,26 @@ class WCTR_Plugin extends Wbcr_Factory480_Plugin {
 				__( 'Transliterate the slugs of all my posts, in batches, skipping any that would collide.', 'cyrlitera' ),
 			],
 			'ability_prefix'    => 'slugs',
+		];
+	}
+
+	/**
+	 * Opt in to the SDK Support Hub: the links shown in the Help form.
+	 *
+	 * Cyrlitera is a free plugin with no Pro tier, so is_pro is always false.
+	 *
+	 * @return array
+	 */
+	public static function support_hub_metadata() {
+		return [
+			'is_pro' => false,
+			'links'  => [
+				[
+					'icon' => 'groups',
+					'text' => __( 'Community Forum', 'cyrlitera' ),
+					'url'  => 'https://wordpress.org/support/plugin/cyrlitera/',
+				],
+			],
 		];
 	}
 	/**

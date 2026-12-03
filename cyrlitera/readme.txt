@@ -4,7 +4,7 @@ Contributors: themeisle
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.9
+Stable tag: 1.3.10
 License: GPLv2
 
 Convert Cyrillic and Georgian URLs and file names to Latin. Works for all post types, pages, and terms. Custom characters, URL redirects & more.
@@ -105,6 +105,14 @@ Yes. Any post type that supports slugs (such as products, portfolio items, or cu
 2. Transliteration of file names
 
 == Changelog ==
+
+#####   Version 1.3.10 (2026-12-02)
+
+- Added a Help panel to make it easier to contact support and find answers
+- Updated dependencies
+
+
+
 
 #####   Version 1.3.9 (2026-11-16)
 
