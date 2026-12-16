@@ -72,7 +72,7 @@
             var self = this;
             this._createMarkup();
             
-            this.radio.find('.onp-radio-option').click(function(){
+            this.radio.find('.onp-radio-option').on('click', function(){
                 if ( $(this).is(".disabled") ) return;
                 var selected = self.radio.find('.onp-radio-option.selected');
                 if ( selected.data('value') == $(this).data('value')) return;
@@ -120,13 +120,13 @@
         collapsedGroups: function( $target ) {
             if ( !$target ) $target = $("body");
             
-            $target.find(".fy-collapsed-show").click(function(){
+            $target.find(".fy-collapsed-show").on('click', function(){
                 $( $(this).attr('href') ).fadeIn();
                 $(this).hide();
                 return false;
             });
             
-            $target.find(".fy-collapsed-hide").click(function(){
+            $target.find(".fy-collapsed-hide").on('click', function(){
                 var content = $( $(this).attr('href') );
                 content.fadeOut(300, function(){
                     content.prev().show();

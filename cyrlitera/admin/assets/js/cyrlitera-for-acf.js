@@ -19,7 +19,7 @@ jQuery(function($){
     });
     function replace_field( val ){
         console.log(val);
-        val = $.trim(val);
+        val = val == null ? '' : String(val).trim();
         if(window.cyr_and_lat_dict === undefined){
             console.error('Cyrlitera for ACF: lang dictionary not loaded!')
             return val;

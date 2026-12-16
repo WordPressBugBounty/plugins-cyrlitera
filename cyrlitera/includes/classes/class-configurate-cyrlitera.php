@@ -19,12 +19,14 @@ class WCTR_ConfigurateCyrlitera extends WBCR\Factory_Templates_134\Configurate {
 		if ( is_admin() || ! $this->getPopulateOption( 'dont_use_transliteration_on_frontend' ) ) {
 			if ( $this->getPopulateOption( 'use_transliteration' ) ) {
 				if ( ! $this->getPopulateOption( 'use_force_transliteration' ) ) {
-					add_filter( 'sanitize_title', 'WCTR_Helper::sanitizeTitle', 0 );
+					add_filter( 'sanitize_title', 'WCTR_Helper::sanitizeTitle', 0, 3 );
 				} else {
-					add_filter( 'sanitize_title', [ $this, 'forceSanitizeTitle' ], 99, 2 );
+					add_filter( 'sanitize_title', [ $this, 'forceSanitizeTitle' ], 99, 3 );
 				}
 
 				add_action( 'admin_init', [ $this, 'acfScripts' ] );
+				add_action( 'pre_get_posts', [ 'WCTR_Helper', 'resolvePostQuerySlugs' ] );
+				add_action( 'pre_get_terms', [ 'WCTR_Helper', 'resolveTermQuerySlugs' ] );
 			}
 		}
 
@@ -78,11 +80,12 @@ class WCTR_ConfigurateCyrlitera extends WBCR\Factory_Templates_134\Configurate {
 	/**
 	 * @param string $title       обработанный заголовок
 	 * @param string $raw_title   не обработанный заголовок
+	 * @param string $context     Sanitization context.
 	 *
 	 * @return string
 	 */
-	public function forceSanitizeTitle( $title, $raw_title ) {
-		$title               = WCTR_Helper::sanitizeTitle( $raw_title );
+	public function forceSanitizeTitle( $title, $raw_title, $context = 'save' ) {
+		$title               = WCTR_Helper::sanitizeTitle( $raw_title, $raw_title, $context );
 		$force_transliterate = sanitize_title_with_dashes( $title );
 
 		return apply_filters( 'wbcr_cyrlitera_sanitize_title', $force_transliterate, $raw_title );

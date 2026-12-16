@@ -188,13 +188,14 @@ class Wbcr_FactoryBootstrap482_Manager {
 			$concat_files = [];
 			foreach($scripts as $script_to_load) {
 				$script_to_load = sanitize_text_field($script_to_load);
+				$fname = FACTORY_BOOTSTRAP_482_DIR . "/assets/$type-min/$script_to_load.min." . $type;
+				if( !file_exists($fname) ) {
+					continue;
+				}
 				if( $cache_enable && $cache_dir_exists ) {
-					$fname = FACTORY_BOOTSTRAP_482_DIR . "/assets/$type-min/$script_to_load.min." . $type;
-					if( file_exists($fname) ) {
-						$f = @fopen($fname, 'r');
-						$concat_files[] = @fread($f, filesize($fname));
-						@fclose($f);
-					}
+					$f = @fopen($fname, 'r');
+					$concat_files[] = @fread($f, filesize($fname));
+					@fclose($f);
 				} else {
 					if( $type == 'js' ) {
 						wp_enqueue_script(md5($script_to_load), FACTORY_BOOTSTRAP_482_URL . "/assets/$type-min/$script_to_load.min." . $type, $is_first ? $dependencies : false, $this->plugin->getPluginVersion());

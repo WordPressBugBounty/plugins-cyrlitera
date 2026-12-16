@@ -1,3 +1,11 @@
+#####   Version 1.3.11 (2026-12-16)
+
+- Fixed the settings page requesting files that do not exist.
+- Fixed jQuery deprecation warnings on the Cyrlitera settings page.
+- Fixed Cyrillic pages showing Page not found with plugin active
+- Fixed bulk conversion giving two posts the same address.
+- Updated dependencies
+
 #####   Version 1.3.10 (2026-12-02)
 
 - Added a Help panel to make it easier to contact support and find answers

@@ -1,5 +1,5 @@
 jQuery(function($) {
-	$('#wbcr-factory-subscribe-widget__subscribe-form').submit(function(e) {
+	$('#wbcr-factory-subscribe-widget__subscribe-form').on('submit', function(e) {
 		e.preventDefault();
 
 		const pluginName = $('#wbcr-factory-subscribe-widget__plugin-name').val();

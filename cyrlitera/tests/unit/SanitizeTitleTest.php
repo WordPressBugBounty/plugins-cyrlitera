@@ -44,6 +44,33 @@ final class SanitizeTitleTest extends TestCase {
 	}
 
 	/**
+	 * Page lookups preserve each stored slug before the main query runs.
+	 *
+	 * @dataProvider cyrillic_page_paths
+	 * @param string $path Page path.
+	 */
+	public function test_frontend_page_lookup_keeps_original_slugs( string $path ): void {
+		$parts = array_map( 'rawurlencode', explode( '/', urldecode( $path ) ) );
+
+		$this->assertSame( $parts, get_page_by_path( $path ) );
+
+		$GLOBALS['wctr_test_is_admin'] = true;
+		$this->assertSame( $parts, get_page_by_path( $path ) );
+	}
+
+	/**
+	 * @return array<string, array{string}>
+	 */
+	public static function cyrillic_page_paths(): array {
+		return [
+			'cyrillic page'       => [ 'о-компании' ],
+			'encoded page'        => [ rawurlencode( 'о-компании' ) ],
+			'cyrillic hierarchy'  => [ 'компания/контакты' ],
+			'mixed hierarchy'     => [ 'company/' . rawurlencode( 'контакты' ) ],
+		];
+	}
+
+	/**
 	 * Admin queries are still transliterated.
 	 */
 	public function test_admin_query_transliterates_title(): void {

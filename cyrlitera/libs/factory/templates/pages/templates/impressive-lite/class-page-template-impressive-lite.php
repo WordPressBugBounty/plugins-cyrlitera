@@ -39,7 +39,6 @@ if ( ! class_exists( 'WBCR\Factory_Templates_134\ImpressiveLite' ) ) {
 				'control.checkbox',
 				'control.dropdown',
 				'bootstrap.tooltip',
-				'holder.more-link'
 			], 'bootstrap' );
 
 			$this->styles->request( [

@@ -148,12 +148,8 @@ if ( ! class_exists( 'WBCR\Factory_Templates_134\Impressive' ) ) {
 
 			$this->scripts->request( [
 				'control.checkbox',
-				'plugin.iris',
-				'plugin.color',
-				'control.color',
 				'control.dropdown',
 				'bootstrap.tooltip',
-				'holder.more-link'
 			], 'bootstrap' );
 
 			$this->styles->request( [
@@ -161,7 +157,6 @@ if ( ! class_exists( 'WBCR\Factory_Templates_134\Impressive' ) ) {
 				'bootstrap.form-group',
 				'bootstrap.separator',
 				'control.dropdown',
-				'control.color',
 				'control.checkbox',
 				'holder.more-link'
 			], 'bootstrap' );
